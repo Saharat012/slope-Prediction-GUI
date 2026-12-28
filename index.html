@@ -85,40 +85,16 @@ h2{font-family:var(--serif);font-size:19px;margin:30px 0 12px}
 .soilauto{border:1px solid var(--rule-2);border-radius:9px;background:var(--panel-2);padding:12px;margin-bottom:18px}
 .soilauto .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .soilauto .topline strong{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.autotoggle{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted);cursor:pointer}
-.autotoggle input{accent-color:var(--ink)}
-.modechoose{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 10px}
-.modechoose label{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid var(--rule);border-radius:7px;background:#fff;font-family:var(--mono);font-size:10.5px;cursor:pointer;color:var(--ink-2)}
-.modechoose label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
-.modechoose input{accent-color:var(--ink)}
+.numin{width:64px;font:600 13px var(--mono);text-align:right;padding:3px 5px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink)}
+.numin[aria-invalid="true"]{border-color:var(--fail);color:var(--fail)}
+.rangeerr{margin-top:6px;font-size:11.5px;font-weight:600;color:var(--fail)}
+.insample{display:inline-block;margin:0 0 8px;padding:3px 7px;border:1px solid var(--warn);border-radius:5px;background:#fbf7e9;font:600 10px var(--mono);color:var(--ink2)}
 .modehint{font-size:11px;color:var(--muted);line-height:1.45;margin:2px 0 8px}
-.soilprofilepanel{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule-2)}
-.suggestion{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px;border:1px solid #bfdccd;background:#f3faf6;border-radius:8px}
-.suggestion .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--ok)}
-.suggestion .meta{font-family:var(--mono);font-size:10px;color:var(--muted)}
-.suggestion button{border:1px solid var(--ok);background:var(--ok);color:#fff;border-radius:6px;padding:7px 10px;font-family:var(--mono);font-size:10px;cursor:pointer}
-.suggestion button:disabled{opacity:.45;cursor:default}
 .refdetails{margin-top:8px}
 .refdetails summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
 .reftbl{width:100%;margin-top:7px;border-collapse:collapse;font-size:10.5px;background:#fff}
 .reftbl th,.reftbl td{padding:5px 6px;border-bottom:1px solid var(--rule-2);text-align:center}
 .reftbl th:first-child,.reftbl td:first-child{text-align:left}
-.soilprofilewrap{overflow-x:auto;border:1px solid var(--rule-2);border-radius:8px;background:#fff}
-.soilprofile{width:100%;border-collapse:collapse;min-width:610px;font-size:11px}
-.soilprofile th,.soilprofile td{border-bottom:1px solid var(--rule-2);border-right:1px solid var(--rule-2);padding:5px 6px;text-align:center;vertical-align:middle}
-.soilprofile th:last-child,.soilprofile td:last-child{border-right:0}.soilprofile tr:last-child td{border-bottom:0}
-.soilprofile thead th{position:static;background:var(--panel-2);font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);font-weight:600;text-transform:none}
-.soilprofile td:first-child,.soilprofile th:first-child{text-align:left;white-space:nowrap}.soilprofile td:last-child,.soilprofile th:last-child{white-space:nowrap;color:var(--muted)}
-.soilprofile input{width:100%;min-width:62px;border:1px solid transparent;border-radius:5px;background:#fff;color:var(--ink);font:500 11px var(--mono);padding:5px 4px;text-align:center}
-.soilprofile input:hover,.soilprofile input:focus{border-color:var(--rule);background:var(--panel-2);outline:0}
-.soilprofile input.used{border-color:transparent;background:#fff;font-weight:500}
-.useddot{display:none}
-.profilehelp{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:7px 1px 0;font-size:10px;color:var(--muted);line-height:1.35}
-.profilehelp .usedkey{color:var(--muted);font-family:var(--mono)}
-.soilclass{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;margin-top:10px;padding-top:9px;border-top:1px solid var(--rule-2)}
-.soilclass .score{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.soilclass .group{font-family:var(--mono);font-size:20px;font-weight:600;line-height:1}
-.soilref{margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.35}
 .seg button:disabled{cursor:default;opacity:.46}
 .seg button:disabled[aria-pressed="true"]{opacity:1}
 footer{border-top:1px solid var(--rule);padding:18px 20px;text-align:center;color:var(--muted);font-size:11.5px}
@@ -149,13 +125,9 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;text-align:center;colo
       <div class="soilauto">
         <div class="topline">
           <strong>Soil group input</strong>
-          <span class="tag">Manual by default</span>
+          <span class="tag">Reference profiles</span>
         </div>
-        <div class="modechoose" role="radiogroup" aria-label="Soil group input mode">
-          <label><input type="radio" name="soilMode" value="manual" checked> Select Soil Group</label>
-          <label><input type="radio" name="soilMode" value="auto"> Auto classify from parameters</label>
-        </div>
-        <div class="modehint" id="manualHint">Choose G1, G2, or G3 directly. Use the optional classifier only when you want the soil profile to suggest a group.</div>
+        <div class="modehint">Choose the reference profile G1, G2 or G3. The predictions apply only to these three profiles and must not be used for other soil profiles.</div>
         <details class="refdetails" id="refProfiles">
           <summary>View representative soil properties</summary>
           <table class="reftbl" aria-label="Representative soft-clay properties by soil group">
@@ -171,36 +143,9 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;text-align:center;colo
           </table>
         </details>
 
-        <div class="soilprofilepanel" id="autoPanel" hidden>
-          <div class="soilprofilewrap">
-            <table class="soilprofile" aria-label="Soil profile parameters">
-              <thead><tr><th>Parameter</th><th>Soft clay</th><th>Stiff clay</th><th>Sand</th><th>Unit</th></tr></thead>
-              <tbody>
-                <tr><td>γ</td><td><input class="used" id="soilGamma" type="number" step="0.1" value="16.2" title="Used by Soil Group classifier"></td><td><input id="stiffGamma" type="number" step="0.1" value="16.8"></td><td><input id="sandGamma" type="number" step="0.1" value="20.0"></td><td>kN/m³</td></tr>
-                <tr><td>S<sub>u</sub></td><td><input id="softSu" type="number" step="0.1" value="16"></td><td><input id="stiffSu" type="number" step="0.1" value="30"></td><td><input id="sandSu" type="number" step="0.1" placeholder="–"></td><td>kN/m²</td></tr>
-                <tr><td>E</td><td><input id="softE" type="number" step="100" value="8000"></td><td><input id="stiffE" type="number" step="100" value="25000"></td><td><input id="sandE" type="number" step="100" value="80000"></td><td>kN/m²</td></tr>
-                <tr><td>c</td><td><input id="softC" type="number" step="0.1" value="0"></td><td><input id="stiffC" type="number" step="0.1" value="0"></td><td><input id="sandC" type="number" step="0.1" value="16.4"></td><td>kN/m²</td></tr>
-                <tr><td>φ</td><td><input id="softPhi" type="number" step="0.01" value="21"></td><td><input id="stiffPhi" type="number" step="0.01" value="22"></td><td><input id="sandPhi" type="number" step="0.01" value="32.14"></td><td>°</td></tr>
-                <tr><td>Poisson ratio, ν</td><td><input id="softNu" type="number" step="0.01" value="0.20"></td><td><input id="stiffNu" type="number" step="0.01" value="0.20"></td><td><input id="sandNu" type="number" step="0.01" value="0.20"></td><td>–</td></tr>
-                <tr><td>Void ratio, e</td><td><input class="used" id="soilVoid" type="number" step="0.001" value="1.776" title="Used by Soil Group classifier"></td><td><input id="stiffVoid" type="number" step="0.001" value="1.345"></td><td><input id="sandVoid" type="number" step="0.001" value="0.700"></td><td>–</td></tr>
-                <tr><td>K<sub>0</sub></td><td><input id="softK0" type="number" step="0.01" value="1.00"></td><td><input id="stiffK0" type="number" step="0.01" value="0.70"></td><td><input id="sandK0" type="number" step="0.01" value="0.50"></td><td>–</td></tr>
-                <tr><td>Layer thickness, T</td><td><input class="used" id="soilThick" type="number" step="0.1" value="15.0" title="Used by Soil Group classifier"></td><td><input id="stiffThick" type="number" step="0.1" placeholder="optional"></td><td><input id="sandThick" type="number" step="0.1" placeholder="optional"></td><td>m</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="profilehelp"><span class="usedkey">Classifier inputs: soft-clay γ, e and T</span><span>Other fields are profile information only and are not passed to Hcr / FS models.</span></div>
-          <div class="suggestion">
-            <div>
-              <div class="meta">Suggested soil group · score <span id="soilScore">–</span></div>
-              <div class="big" id="soilGroupOut">–</div>
-              <div class="soilref" id="soilRef">Enter valid soil parameters</div>
-            </div>
-            <button type="button" id="useSuggestedG" disabled>Use suggested group</button>
-          </div>
-        </div>
       </div>
       <div class="field">
-        <label>Soil group G <span class="note" id="gModeLabel">(manual)</span></label>
+        <label>Soil group G</label>
         <div class="seg" id="segG"></div>
       </div>
       <div class="field">
@@ -208,20 +153,19 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;text-align:center;colo
         <div class="seg water" id="segW"></div>
       </div>
       <div class="field">
-        <div class="slabel"><label>Slope angle θ</label><b><span id="thVal">40</span>°</b></div>
+        <div class="slabel"><label>Slope angle θ</label><b><input class="numin" id="thNum" type="number" min="20" max="80" step="1" value="40" aria-label="Slope angle in degrees" aria-describedby="thErr"> °</b></div>
         <input type="range" id="th" min="20" max="80" step="1" value="40">
         <div class="ticks"><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span></div>
+        <div class="rangeerr" id="thErr" role="alert" hidden></div>
       </div>
       <div class="field">
-        <div class="slabel"><label>Excavation depth H</label><b><span id="hVal">4.0</span> m</b></div>
+        <div class="slabel"><label>Excavation depth H</label><b><input class="numin" id="hNum" type="number" min="1" max="10" step="0.1" value="4.0" aria-label="Excavation depth in metres" aria-describedby="hErr"> m</b></div>
         <input type="range" id="H" min="1" max="10" step="0.1" value="4">
         <div class="ticks"><span>1</span><span>10 m</span></div>
+        <div class="rangeerr" id="hErr" role="alert" hidden></div>
       </div>
       <div class="caveat">
-        Select G1/G2/G3 directly for normal use. The optional soil-profile classifier only suggests a group; the user must confirm it before the selected G changes. The classifier currently uses only soft-clay γ, e and T.
-      </div>
-      <div class="caveat">
-        ML results are stored predictions from models fitted to the full FEM database. Values between grid points are linearly interpolated; the browser does not run the trained models.
+        ML results are stored <b>in-sample</b> predictions from models fitted to all FEM data; see the out-of-fold accuracy on each card for expected performance. Values between grid points are linearly interpolated; the browser does not run the trained models.
       </div>
       <div class="caveat">
         The equations and model comparisons are calibrated / evaluated within the three representative soil groups G1–G3, slope angles 20–80°, excavation depths 1–10 m and the WET / DRY / RAPID cases of the FEM database. No independent new-site validation has yet been performed; profiles outside the calibration set require external validation or recalibration. Any Hcr above 10 m is reported as “Hcr &gt; 10 m” (beyond the tested range), not as a precise value.
@@ -257,6 +201,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;text-align:center;colo
 
         <article class="method xgb">
           <div class="methodhead"><div><div class="methodname">XGBoost</div><div class="methodsub">Tree surrogate · stored predictions</div></div><span class="tag">Independent ML</span></div>
+          <div class="insample">IN-SAMPLE · fitted to all FEM data</div>
           <div class="metricgrid">
             <div class="metric"><div class="k">Hcr</div><div class="v"><span id="xgbHcr">–</span><span class="u">m</span></div><div class="s" id="xgbHcrSrc">–</div></div>
             <div class="metric"><div class="k">FS at H</div><div class="v" id="xgbFS">–</div><div class="s" id="xgbFSSrc">–</div></div>
@@ -267,6 +212,7 @@ footer{border-top:1px solid var(--rule);padding:18px 20px;text-align:center;colo
 
         <article class="method xd">
           <div class="methodhead"><div><div class="methodname">xDeepFM</div><div class="methodsub">Deep surrogate · refined FS ensemble</div></div><span class="tag">Independent ML</span></div>
+          <div class="insample">IN-SAMPLE · fitted to all FEM data</div>
           <div class="metricgrid">
             <div class="metric"><div class="k">Hcr</div><div class="v"><span id="xdHcr">–</span><span class="u">m</span></div><div class="s" id="xdHcrSrc">–</div></div>
             <div class="metric"><div class="k">FS at H</div><div class="v" id="xdFS">–</div><div class="s" id="xdFSSrc">–</div></div>
@@ -391,7 +337,7 @@ Fitted to the 372 stable FEM rows only; failed / N/A states are not FS = 0 and F
   <div class="grid2">
     <div class="panel pad">
       <p class="eyebrow">Engineering equation</p>
-      <dl class="kv"><dt>Hcr</dt><dd>Method A (interval-censored refit), evaluated directly in the browser; values above 10 m are shown as “&gt;10 m”</dd><dt>FS</dt><dd>Softplus-7, evaluated directly in the browser</dd><dt>Soil group</dt><dd>Manual selection by default; optional project-specific classifier suggests G1/G2/G3 from highlighted soft-clay γ, e and T, with user confirmation</dd><dt>Role</dt><dd>Transparent closed-form engineering estimate</dd></dl>
+      <dl class="kv"><dt>Hcr</dt><dd>Method A (interval-censored refit), evaluated directly in the browser; values above 10 m are shown as “&gt;10 m”</dd><dt>FS</dt><dd>Softplus-7, evaluated directly in the browser</dd><dt>Soil group</dt><dd>Direct selection of one of the three reference profiles G1–G3</dd><dt>Role</dt><dd>Transparent closed-form engineering estimate</dd></dl>
     </div>
     <div class="panel pad">
       <p class="eyebrow">XGBoost (independent)</p>
@@ -410,8 +356,6 @@ Fitted to the 372 stable FEM rows only; failed / N/A states are not FS = 0 and F
   </div>
   <h2>Why DRY and RAPID share one W<sub>b</sub> in Method A</h2>
   <div class="panel pad"><p style="margin:0">DRY and RAPID produced identical observed Hcr intervals for all 21 Soil Group × slope-angle combinations in the FEM database. Their separate Hcr effects are therefore not identifiable at the available 1 m excavation-depth resolution, and they are combined as a single non-WET indicator W<sub>b</sub> for Method A. This does not imply that the FEM FS responses under DRY and RAPID are identical. Softplus-7 also combines DRY and RAPID through a non-WET indicator, whereas XGBoost and xDeepFM retain them as separate groundwater categories.</p></div>
-  <h2>Soil group assignment</h2>
-  <div class="panel pad"><p style="margin:0">Raw<sub>3</sub> = −0.56507713·(γ<sub>s</sub> − 17.066667)/2.13124898 + 0.57947262·(e<sub>s</sub> − 1.900333)/0.46761832 + 0.58728129·(T<sub>s</sub> − 15.666667)/4.92160769; Score<sub>3</sub> = (Raw<sub>3</sub> + 2.07394105)/4.15172029. G1 if Score<sub>3</sub> &lt; 0.249307; G2 if 0.249307 ≤ Score<sub>3</sub> &lt; 0.749307; G3 otherwise. This 7→3 reduction is a site-specific practical classifier built on only three representative soil profiles; it is not evidence that γ<sub>s</sub>, e<sub>s</sub> and T<sub>s</sub> are universally dominant or causal slope-stability parameters. Method A and Softplus-7 use G, not the individual soil parameters; the classifier only suggests a group and never changes it without confirmation.</p></div>
   <div class="caveat">The three methods are intentionally shown independently. Method A and Softplus-7 are FEM-calibrated engineering equations fitted directly to the FEM results; they are not compressed or distilled forms of xDeepFM or XGBoost. Calibrated scope: three soil groups, θ = 20–80°, H = 1–10 m; no independent-site validation has been performed.</div>
 </section>
 </main>
@@ -458,63 +402,6 @@ const CROSS_SECTION_LAYOUT={
   slopeDimensionOffset:39,
   slopeTextOffset:28
 };
-const SOIL_CLASSIFIER={
-  mean:{gamma:17.066667,void:1.900333,thick:15.666667},
-  sd:{gamma:2.13124898,void:0.46761832,thick:4.92160769},
-  coef:{gamma:-0.56507713,void:0.57947262,thick:0.58728129},
-  rawShift:2.07394105,rawScale:4.15172029,
-  t12:0.249307,t23:0.749307
-};
-function classifySoilGroup(gamma,voidRatio,thick){
-  if(![gamma,voidRatio,thick].every(Number.isFinite)||gamma<=0||voidRatio<=0||thick<=0)return null;
-  // Reference-envelope screen only; not a universal physical soil limit.
-  if(gamma<15||gamma>20||voidRatio<1.4||voidRatio>2.525||thick<10||thick>22)return null;
-  const c=SOIL_CLASSIFIER;
-  const raw=c.coef.gamma*(gamma-c.mean.gamma)/c.sd.gamma + c.coef.void*(voidRatio-c.mean.void)/c.sd.void + c.coef.thick*(thick-c.mean.thick)/c.sd.thick;
-  const score=(raw+c.rawShift)/c.rawScale;
-  const G=score<c.t12?1:(score<c.t23?2:3);
-  const ref=G===1?'ABC profile':G===2?'D profile':'EF profile';
-  return {raw,score,G,ref};
-}
-let SOIL_MODE='manual', SUGGESTED_G=null;
-function setSoilMode(mode){
-  SOIL_MODE=mode==='auto'?'auto':'manual';
-  const auto=SOIL_MODE==='auto';
-  document.getElementById('autoPanel').hidden=!auto;
-  document.getElementById('manualHint').textContent=auto
-    ? 'Enter the soil profile below. The classifier will suggest G1/G2/G3, but it will not change the active group until you confirm.'
-    : 'Choose G1, G2, or G3 directly. Use the optional classifier only when you want the soil profile to suggest a group.';
-  document.getElementById('gModeLabel').textContent=auto?'(auto suggestion · confirm to use)':'(manual)';
-  if(auto) updateSoilSuggestion();
-  sync();
-}
-function updateSoilSuggestion(){
-  if(SOIL_MODE!=='auto')return;
-  const soilValue=id=>{const v=document.getElementById(id).value.trim();return v===''?NaN:Number(v)};
-  const gamma=soilValue('soilGamma'),voidRatio=soilValue('soilVoid'),thick=soilValue('soilThick');
-  const r=classifySoilGroup(gamma,voidRatio,thick);
-  const btn=document.getElementById('useSuggestedG');
-  if(!r){
-    SUGGESTED_G=null;
-    document.getElementById('soilScore').textContent='–';
-    document.getElementById('soilGroupOut').textContent='–';
-    document.getElementById('soilRef').textContent='Incomplete input or outside the reference envelope; select a verified profile manually';
-    btn.disabled=true;btn.textContent='Use suggested group';
-    return;
-  }
-  SUGGESTED_G=r.G;
-  document.getElementById('soilScore').textContent=r.score.toFixed(3);
-  document.getElementById('soilGroupOut').textContent='G'+r.G;
-  document.getElementById('soilRef').textContent='Mapped reference: '+r.ref;
-  btn.disabled=false;btn.textContent='Use G'+r.G;
-}
-function applySuggestedGroup(){
-  if(!SUGGESTED_G)return;
-  S.G=SUGGESTED_G;
-  sync();
-  const btn=document.getElementById('useSuggestedG');
-  btn.textContent='G'+S.G+' selected';
-}
 const key=(g,w,th)=>`${g}|${w}|${th}`;
 const CURVE={},FSC={};
 D.curves.forEach(c=>CURVE[key(c.G,c.W,c.th)]=c);
@@ -612,7 +499,7 @@ function fsSupport(g,w,th){            /* deepest FEM-stable depth stored for th
   const [lo,hi]=bracket(th),m=t=>{const a=FSC[key(g,w,t)];return a&&a.length?a[a.length-1].H:0};
   return GRID.includes(th)?m(th):Math.min(m(lo),m(hi));
 }
-const splitTag=c=>c?(c.split==='ALL-DATA'?'ALL-DATA fit':(c.split==='TEST'?'TEST curve (held out)':'TRAIN curve (fitted)')):'';
+const splitTag=c=>c?(c.split==='ALL-DATA'?'in-sample fit':(c.split==='TEST'?'TEST curve (held out)':'TRAIN curve (fitted)')):'';
 function renderCards(){
   const eqH=methodAHcr(S.G,S.W,S.th),eqF=softplus7FS(S.G,S.W,S.th,S.H);
   const xh=hcrAI(S.G,S.W,S.th,'xgb'),dh=hcrAI(S.G,S.W,S.th,'xd');
@@ -779,7 +666,7 @@ function drawChart(){
 const pct=x=>(100*x).toFixed(1)+'%';
 function renderBench(){
  for(const [name,id] of [['Equation','benchEq'],['XGBoost','benchXgb'],['xDeepFM','benchXd']]){
- const h=D.sharedComparison.Hcr[name],f=D.sharedComparison.FS[name];document.getElementById(id).innerHTML=`Shared G × θ OOF (10×5): Hcr R² ${h.R2.toFixed(4)}, overall coverage ${(100*h.coverage_overall).toFixed(1)}%; FS R² ${f.R2.toFixed(4)}, MAPE ${(100*f.MAPE).toFixed(2)}%`;
+ const h=D.sharedComparison.Hcr[name],f=D.sharedComparison.FS[name];document.getElementById(id).innerHTML=`<b>Out-of-fold accuracy</b> (G × θ groups, 10 × 5 folds): Hcr R² ${h.R2.toFixed(4)}, overall coverage ${(100*h.coverage_overall).toFixed(1)}%; FS R² ${f.R2.toFixed(4)}, MAPE ${(100*f.MAPE).toFixed(2)}%`;
  }
 }
 function accKpis(m){
@@ -825,23 +712,40 @@ function drawParity(id,rows,label){
   document.getElementById(id).innerHTML=g;
 }
 
+/* Admissible range of the equations and of the stored ML predictions. Values outside it are refused, never extrapolated. */
+const LIMITS={th:{lo:20,hi:80,num:'thNum',err:'thErr',txt:'θ must be between 20° and 80°'},H:{lo:1,hi:10,num:'hNum',err:'hErr',txt:'H must be between 1 and 10 m'}};
+let KEEP=null;
+const inRange=(k,v)=>{const x=String(v).trim()===''?NaN:Number(v);return Number.isFinite(x)&&x>=LIMITS[k].lo&&x<=LIMITS[k].hi};
+function setInput(k,v){
+  const L=LIMITS[k],ok=inRange(k,v),err=document.getElementById(L.err),n=document.getElementById(L.num);
+  n.setAttribute('aria-invalid',String(!ok));err.hidden=ok;
+  if(!ok){err.textContent=`${L.txt}. Input refused; results are still for ${k==='th'?'θ = '+S.th+'°':'H = '+fmt(S.H,1)+' m'}.`;return false}
+  S[k]=Number(v);return true;
+}
+function showInputs(){
+  document.getElementById('th').value=S.th;document.getElementById('H').value=S.H;
+  if(KEEP!=='th'&&inRange('th',document.getElementById('thNum').value||S.th))document.getElementById('thNum').value=S.th;
+  if(KEEP!=='H'&&inRange('H',document.getElementById('hNum').value||S.H))document.getElementById('hNum').value=fmt(S.H,1);
+}
 function buildControls(){
   document.getElementById('segG').innerHTML=[1,2,3].map(g=>`<button data-g="${g}" aria-pressed="${g===S.G}">G${g}</button>`).join('');
   const labels={DRY:'Dry',RAPID:'Rapid drawdown',WET:'Wet'};
   document.getElementById('segW').innerHTML=WATERS.map(w=>`<button data-w="${w}" aria-pressed="${w===S.W}">${w}<small>${labels[w]}</small></button>`).join('');
   document.getElementById('segG').onclick=e=>{const b=e.target.closest('button');if(b){S.G=+b.dataset.g;sync()}};
   document.getElementById('segW').onclick=e=>{const b=e.target.closest('button');if(b){S.W=b.dataset.w;sync()}};
-  document.getElementById('th').oninput=e=>{S.th=+e.target.value;sync()};
-  document.getElementById('H').oninput=e=>{S.H=+e.target.value;sync()};
-  document.querySelectorAll('input[name="soilMode"]').forEach(r=>r.addEventListener('change',e=>setSoilMode(e.target.value)));
-  ['soilGamma','soilVoid','soilThick'].forEach(id=>document.getElementById(id).addEventListener('input',updateSoilSuggestion));
-  document.getElementById('useSuggestedG').addEventListener('click',applySuggestedGroup);
+  document.getElementById('th').oninput=e=>{setInput('th',e.target.value);sync()};
+  document.getElementById('H').oninput=e=>{setInput('H',e.target.value);sync()};
+  for(const k of ['th','H']){
+    const n=document.getElementById(LIMITS[k].num);
+    n.oninput=e=>{if(setInput(k,e.target.value)){KEEP=k;sync();KEEP=null}};
+    n.onblur=()=>{if(!inRange(k,n.value))return;sync()};
+  }
 }
 function sync(){
   document.body.dataset.w=S.W;
   document.querySelectorAll('#segG button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.G));
   document.querySelectorAll('#segW button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.W));
-  document.getElementById('thVal').textContent=S.th;document.getElementById('hVal').textContent=fmt(S.H,1);
+  showInputs();
   renderCards();drawSection();drawChart();
 }
 document.querySelector('.tabs').onclick=e=>{
@@ -849,8 +753,8 @@ document.querySelector('.tabs').onclick=e=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
   ['calc','accuracy','method'].forEach(k=>document.getElementById('tab-'+k).hidden=k!==b.dataset.tab);
 };
-buildControls();setSoilMode('manual');renderBench();renderAccuracy();
+buildControls();sync();renderBench();renderAccuracy();
 </script>
-<div style="padding:12px;text-align:center;font-size:12px;color:#64748b">ML: stored all-data predictions; off-grid: interpolation within FEM support.</div>
+<div style="padding:12px;text-align:center;font-size:12px;color:#64748b">ML: stored in-sample predictions (fitted to all FEM data); off-grid: interpolation within FEM support.</div>
 </body>
 </html>
